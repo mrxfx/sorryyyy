@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Supriya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFF6F1; --ink:#3B2230; --rose:#D9486A; --rose-ink:#fff; --soft:#8A6575; --line:#F0C8D0; --gold:#E9B872;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#3A2336; --ink:#FFE9E3; --rose:#F0809A; --rose-ink:#2B1226; --soft:#D8B3C2; --line:#5A3A55;}
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;font-family:"Caveat","Segoe Script",cursive;font-size:1.45rem;line-height:1.5;color:var(--ink);
+  background:radial-gradient(120% 90% at 50% 0%,#5B2146 0%,#2A1030 55%,#170A1E 100%);overflow:hidden}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:tw var(--t) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.1;transform:scale(.6)}to{opacity:.9;transform:scale(1.3)}}
+.fh{position:absolute;bottom:-40px;color:var(--rose);opacity:.55;animation:float var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes float{to{transform:translate(var(--x),-115vh) rotate(var(--r))}}
+#stage{position:relative;height:100%;display:flex;align-items:center;justify-content:center;padding:18px 14px}
+.card{width:100%;max-width:560px;max-height:100%;overflow-y:auto;background:var(--paper);border-radius:10px;padding:32px 26px 26px;position:relative;
+  box-shadow:0 0 0 1px var(--line),0 30px 80px -20px rgba(0,0,0,.7),0 0 60px -10px rgba(217,72,106,.45)}
+.card::before{content:"";position:absolute;inset:9px;border:1px dashed var(--line);border-radius:5px;pointer-events:none}
+.slide{display:none}
+.slide.on{display:block;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:2.1rem;line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.c{text-align:center}
+.cur::after{content:"|";margin-left:2px;animation:bl .8s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.err{background:#fff;color:#222;border:1px solid #999;border-radius:6px;max-width:300px;margin:0 auto 6px;text-align:left;font:14px/1.4 "Segoe UI",Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:shk .5s 2}
+.err b{display:block;background:#2b6cd4;color:#fff;padding:5px 9px;border-radius:5px 5px 0 0;font-weight:600}
+.err span{display:block;padding:9px}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* envelope */
+.env{width:230px;height:150px;margin:26px auto 22px;position:relative;cursor:pointer;background:#E7A0B3;border-radius:6px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.env .flap{position:absolute;left:0;top:0;width:100%;height:80px;background:#D9708A;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.env .seal{position:absolute;left:50%;top:58px;transform:translateX(-50%);font-size:30px;z-index:4;color:#fff;transition:opacity .3s;animation:beat 1.2s infinite}
+.env .front{position:absolute;inset:0;background:linear-gradient(135deg,#F0B6C5 50%,#E7A0B3 50%);clip-path:polygon(0 100%,0 30%,50% 65%,100% 30%,100% 100%);z-index:2}
+.env.open{animation:none}.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
+@keyframes beat{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.25)}}
+/* reasons */
+.rs{list-style:none;margin:0 0 6px;padding:0}
+.rs li{padding:7px 0 7px 32px;position:relative;opacity:0;transform:translateX(-12px);transition:all .6s}
+.rs li.show{opacity:1;transform:none}
+.rs li::before{content:"♥";color:var(--rose);position:absolute;left:0;top:7px}
+/* love meter */
+#big{font-size:96px;line-height:1;background:none;border:0;color:var(--rose);cursor:pointer;padding:6px;min-height:0;transition:transform .12s;filter:drop-shadow(0 0 14px rgba(217,72,106,.6))}
+#big:active{transform:scale(1.25)}
+.meter{height:12px;border-radius:99px;background:var(--line);margin:12px auto 10px;max-width:300px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .3s}
+/* nav + buttons */
+button{font:inherit;font-weight:700;font-size:1.3rem;border:0;border-radius:999px;padding:9px 28px;cursor:pointer;min-height:46px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pri{background:var(--rose);color:var(--rose-ink)}
+.pri:disabled{opacity:.35;cursor:default}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}.dots i.a{background:var(--rose);width:22px;border-radius:6px}
+.sign{text-align:right;font-size:1.6rem;margin-top:4px}
+.btns{position:relative;display:flex;justify-content:center;gap:16px;min-height:80px;flex-wrap:wrap;align-items:center}
+#yes{background:var(--rose);color:var(--rose-ink);transition:transform .2s}
+#no{background:transparent;color:var(--soft);border:2px solid var(--line)}
+#no.run{position:fixed;z-index:20}
+.note{min-height:1.6em;color:var(--soft);font-size:1.15rem}
+.petal{position:fixed;top:-30px;z-index:30;pointer-events:none;animation:fall var(--d) ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.fh,.star,.env,.seal,.petal{animation-duration:.01s;animation-iteration-count:1}.slide.on{animation:none}.rs li{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<div id="stage">
+<main class="card" id="card">
+
+  <section class="slide on c" id="s0">
+    <h1 id="t0"></h1>
+    <div class="err"><b>Rahul.exe</b><span>⚠ Rahul.exe kaj korche na.<br>Karon: Supriya naraj.<br>Fix: ei chithi kholo ↓</span></div>
+    <p>Ekta chithi tomar jonno (spam noy, promise)…</p>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Chithi kholo"><div class="flap"></div><div class="seal">♥</div><div class="front"></div></div>
+    <p style="color:var(--soft)">Chithi ta khulte tap koro. Bomb noy, shotti! 💣❌</p>
+  </section>
+
+  <section class="slide" id="s1">
+    <h1 id="t1"></h1>
+    <div id="letter"></div>
+    <div class="sign" id="sign"></div>
+  </section>
+
+  <section class="slide" id="s2">
+    <h1>Tomake keno bhalobashi</h1>
+    <ul class="rs" id="reasons"></ul>
+  </section>
+
+  <section class="slide c" id="s3">
+    <h1>Kotota bhalobashi?</h1>
+    <p>Hridoy ta tap koro. Fast fast, ami wait korchi!</p>
+    <button id="big" type="button" aria-label="Tap koro">♥</button>
+    <div class="meter"><div id="fill"></div></div>
+    <p id="mtext" style="color:var(--soft)">0%</p>
+  </section>
+
+  <section class="slide" id="s4">
+    <h1>Judge Supriya er court 👩‍⚖️</h1>
+    <ul class="rs" id="promises"></ul>
+  </section>
+
+  <section class="slide c" id="s5">
+    <h1>Amake maaf korba? 🥺</h1>
+    <div class="btns"><button id="yes" type="button">Haa, maaf korlam 😌</button><button id="no" type="button">Na</button></div>
+    <div class="note" id="note" aria-live="polite"></div>
+  </section>
+
+  <section class="slide c" id="s6">
+    <h1 id="doneT"></h1>
+    <p id="doneM"></p>
+    <p style="font-size:2.4rem;color:var(--rose)">♥ ♥ ♥</p>
+  </section>
+
+  <div class="nav" id="nav">
+    <div class="dots" id="dots"></div>
+    <button class="pri" id="next" type="button">Porer page</button>
+  </div>
+</main>
+</div>
+
+<script>
+/* ===== EDIT THIS PART ONLY ===== */
+const HER = "Supriya", ME = "Rahul";
+const LETTER = [
+  "Ami jani tumi rag korecho. Amar phone er battery-o amar upor rag kore 1% e giye boshe ache.",
+  "Ami ekta bhul korechi. Chhoto na, boro-i. Google e search kore-o solution pai ni 😅",
+  "Tai sorasori bolchi: sorry, " + HER + ". Maaf korle amar bhaggo-o khule jabe."
+];
+const REASONS = [
+  "Tumi hasle amar mon er buffering shesh hoye jay.",
+  "Ami nijei nijer kotha bujhi na, tumi tao shuno. Hero tumi.",
+  "'Ki khabo' niye 2 ghonta tarko korleo tomar sathe bhalo lage.",
+  "Rag korle tumi onek cute. Eta bolle aro rag koro, tai bolchi na. Ops 🙈",
+  "Tumi tumi-i, ar tumi amar 5G speed er cheye-o beshi dorkar.",
+  "Tumi na thakle Google Maps e-o ami haray jai. Tumi-i amar location ♥"
+];
+const PROMISES = [
+  "Charge: Tomake rag korano. Rahul er plea: Guilty 🙋",
+  "Saja 1: 1 plate phuchka, extra tok jol shoho 😋",
+  "Saja 2: 'Tumi-i thik' 100 bar bola (mon theke, mukhosto noy)",
+  "Promise: Ei bhul repeat korbo na. Pinky promise, GitHub e commit korlam."
+];
+const DONE_T = "Yayyy! Maaf paoa gelo 🎉";
+const DONE_M = "Thank you, " + HER + ". Ajker treat amar: phuchka na momo? Tumi bolo, taka ami dichhi (jodi pocket e thake). P.S. Ei website banate amar 2 ghonta gelo, tai maaf korle ami khushi, na korle-o khushi (kintu kosto pabo) 😂";
+const NO_LINES = ["Ei button ta bhoye palachhe 😳","Please? Ami ekta bhalo chhele 🥺","Phuchka kinbo, promise!","Dekho, 'Na' button o bolche 'Haa' dao 😭","Ar kotokkhon palabe? Ami ekhane-i achhi 😂","Ota dhora jabe na. Haa te click koro!"];
+/* ================================= */
+
+const $ = id => document.getElementById(id);
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0, tapped = 0, opened = false;
+document.title = "For " + HER;
+$("t0").textContent = "For " + HER + " ♥";
+$("t1").textContent = "Sorry, " + HER;
+$("sign").textContent = "Tomar chhagol, " + ME;
+function fill(ul, arr){ arr.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);}); }
+fill($("reasons"), REASONS); fill($("promises"), PROMISES);
+$("doneT").textContent = DONE_T; $("doneM").textContent = DONE_M;
+for (let i=0;i<6;i++) $("dots").appendChild(document.createElement("i"));
+
+/* background: stars + floating hearts */
+const sky = $("sky");
+for (let i=0;i<50;i++){const s=document.createElement("span");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.setProperty("--t",(1.5+Math.random()*3)+"s");sky.appendChild(s);}
+for (let i=0;i<14;i++){const h=document.createElement("span");h.className="fh";h.textContent="♥";h.style.left=Math.random()*100+"%";h.style.fontSize=(14+Math.random()*26)+"px";
+  h.style.setProperty("--d",(9+Math.random()*9)+"s");h.style.setProperty("--w",(-Math.random()*14)+"s");h.style.setProperty("--x",(Math.random()*80-40)+"px");h.style.setProperty("--r",(Math.random()*90-45)+"deg");sky.appendChild(h);}
+
+function type(el, text, speed=32){
+  return new Promise(res=>{let i=0;el.classList.add("cur");(function step(){el.textContent=text.slice(0,i++);
+    if(i<=text.length) setTimeout(step,speed); else {el.classList.remove("cur");res();}})();});
+}
+function reveal(ul){ [...ul.children].forEach((li,i)=>setTimeout(()=>li.classList.add("show"),350*(i+1))); }
+
+async function runLetter(){
+  const box = $("letter"); box.innerHTML = "";
+  for (const line of LETTER){ const p=document.createElement("p"); box.appendChild(p); await type(p,line); await new Promise(r=>setTimeout(r,250)); }
+  $("next").disabled = false;
+}
+
+function go(n){
+  slides[cur].classList.remove("on"); cur = n; slides[cur].classList.add("on");
+  [...$("dots").children].forEach((d,i)=>d.classList.toggle("a", i===Math.min(cur,5)));
+  const nx = $("next"); nx.disabled = false; nx.style.visibility = "visible";
+  $("nav").style.display = cur===6 ? "none" : "flex";
+  if (cur===0){ nx.style.visibility="hidden"; }
+  if (cur===1){ nx.disabled = true; runLetter(); }
+  if (cur===2){ reveal($("reasons")); }
+  if (cur===3){ nx.disabled = tapped < 10; }
+  if (cur===4){ reveal($("promises")); nx.textContent = "Ar ekta kotha…"; } else { nx.textContent = "Porer page"; }
+  if (cur===5){ nx.style.visibility = "hidden"; }
+  $("card").scrollTop = 0;
+}
+$("next").addEventListener("click", ()=>go(cur+1));
+
+/* envelope */
+function openEnv(){ if(opened) return; opened = true; $("env").classList.add("open"); setTimeout(()=>go(1), 900); }
+$("env").addEventListener("click", openEnv);
+$("env").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openEnv(); }});
+
+/* love meter */
+const MT = ["5%… ekhon-o warm up korchi","20%… tomar WiFi password er moto kothin","40%… half pizza er moto","60%… biryani te alu er moto, must ♥","80%… 5G er cheye fast","100%… thamo na, aro ache!","200%… calculator hang korlo","1000%… NASA ke phone korte hobe","9999%… sorry, boro number nai","∞ Gunte parbo na ♥"];
+$("big").addEventListener("click", ()=>{
+  tapped = Math.min(tapped+1, 10);
+  $("fill").style.width = tapped*10 + "%";
+  $("mtext").textContent = MT[tapped-1] || MT[9];
+  if (tapped >= 10) $("next").disabled = false;
+});
+
+/* dodge */
+let tries = 0, sc = 1;
+const no = $("no"), yes = $("yes");
+function dodge(){
+  tries++; if(tries>7){ yes.click(); return; } no.textContent = ["Na?","Nah","Hoyto na","Accha thik ache","Haa dichhi 😭","Ar parchi na!"][Math.min(tries-1,5)]; no.classList.add("run");
+  no.style.left = Math.max(8, Math.random()*(innerWidth-no.offsetWidth-16)) + "px";
+  no.style.top = Math.max(8, Math.random()*(innerHeight-no.offsetHeight-16)) + "px";
+  sc = Math.min(sc+.15, 2); yes.style.transform = "scale("+sc+")";
+  $("note").textContent = NO_LINES[Math.min(tries-1, NO_LINES.length-1)];
+}
+no.addEventListener("pointerenter", dodge);
+no.addEventListener("click", e=>{ e.preventDefault(); dodge(); });
+yes.addEventListener("click", ()=>{
+  no.style.display = "none"; go(6);
+  const em = ["🌹","♥","🌸","💖"];
+  for (let i=0;i<55;i++){ const p=document.createElement("span"); p.className="petal"; p.textContent=em[i%4];
+    p.style.left=Math.random()*100+"vw"; p.style.fontSize=(16+Math.random()*24)+"px";
+    p.style.setProperty("--d",(3+Math.random()*3)+"s"); p.style.setProperty("--x",(Math.random()*120-60)+"px"); p.style.setProperty("--r",(Math.random()*540)+"deg");
+    p.style.animationDelay=(Math.random()*1.5)+"s"; document.body.appendChild(p); setTimeout(()=>p.remove(),8000); }
+});
+go(0);
+</script>
+</body>
+</html>
